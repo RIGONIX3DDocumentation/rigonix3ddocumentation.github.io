@@ -1,0 +1,27 @@
+---
+// The cards on the home page. They come from src/assets.mjs.
+import { Image } from 'astro:assets';
+import { assets } from '../assets.mjs';
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.{webp,png,jpg}', { eager: true });
+const cover = (folder: string) =>
+  Object.entries(covers).find(([path]) => path.replace(/\.\w+$/, '').endsWith(`/${folder}`))?.[1].default;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<ul class="asset-grid not-content">
+  {
+    assets.map((a, i) => {
+      const src = cover(a.folder);
+      return (
+        <li>
+          <a href={`${base}/${a.folder}/`}>
+            {src && <Image src={src} alt="" widths={[420, 840]} sizes="(max-width: 50rem) 100vw, 24rem" loading={i < 3 ? 'eager' : 'lazy'} />}
+            <h2>{a.name}</h2>
+            <p>{a.text}</p>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>

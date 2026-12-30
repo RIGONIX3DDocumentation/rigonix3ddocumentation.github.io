@@ -1,0 +1,17 @@
+{
+  "name": "rigonix3d-docs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.5",
+    "sharp": "^0.35.6",
+    "starlight-sidebar-topics": "^0.9.0"
+  }
+}
