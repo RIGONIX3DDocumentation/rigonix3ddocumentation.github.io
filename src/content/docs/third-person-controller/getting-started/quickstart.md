@@ -1,60 +1,42 @@
 ---
-title: "Quickstart"
-description: "From FBX to a playable character in about a minute, using the Character Creator."
+title: "Play the demo"
+description: "Open the demo scene and try every move."
 sidebar:
   order: 1
 ---
 
-The fastest way to get a Rigonix character on screen is the **Character Creator** window. It takes any humanoid model and wires up every component the controller needs — collider, Rigidbody, animator, camera, and optional ragdoll, footsteps, and UI — in one click.
+Five minutes to see what the controller can do.
 
-## Character Creator: window reference
+1. Open the folder `Assets/Rigonix/Rigonix Third Person Controller/Locomotion System/Scenes`.
+2. Open **BasicLocomotion_Playground**.
+3. Press **Play** and click into the Game view.
 
-| Option                          | Type       | What it does                                                          |
-| ------------------------------- | ---------- | --------------------------------------------------------------------- |
-| **Character Model**             | GameObject | The humanoid FBX or prefab to build from. Must be set to Humanoid.    |
-| **Generate Ragdoll System**     | toggle     | Auto-detects bones and builds a physics ragdoll.                      |
-| **Auto-Setup Footstep Sensors** | toggle     | Places foot sensors under each foot bone.                             |
-| **Create Camera Controller**    | toggle     | Spawns the third-person `rCameraController` rig.                      |
-| **Create Mobile/HUD UI**        | toggle     | Adds the on-screen joystick and HUD canvas.                           |
-| **Auto-Assign Audio Clips**     | toggle     | Fills in the default sound set.                                       |
-| **Create Character**            | button     | Assembles everything and drops the finished character into the scene. |
+![The playground right after pressing Play, with the list of keys in the upper corner](../../../../assets/docs/third-person-controller/start.webp)
 
----
+## Try this first
 
-### Before you start
+| Do this | Key |
+| --- | --- |
+| Walk around and look | **W A S D** and the mouse |
+| Sprint, then let go | Hold **Shift** |
+| Jump | **Space** |
+| Roll and slide | **Q** and **T** while running |
+| Crouch and lie down | **C** and **Z** |
+| Use a button, a lever or a door | **E** |
+| Dance | **B** |
 
-Your model must be set to **Humanoid**. The Character Creator checks this and refuses to proceed otherwise — if you see a red error, select your FBX, open the **Rig** tab in the import settings, set **Animation Type → Humanoid**, and hit Apply.
+All keys are on the page [Controls](../controls/).
 
-:::note
-Why Humanoid? Rigonix drives everything — IK, ragdoll bone detection, foot sensors — through Unity's humanoid avatar bone map. That's what lets the same rig work on any humanoid model you throw at it.
+## Look at the character
+
+1. Stop the game and select **Rigonix 3D Male Unity** in the Hierarchy.
+2. Look at **Rigonix Controller** in the Inspector. Every tab is one part of the character.
+3. Change **Locomotion > Run Speed**, press Play and feel the difference.
+
+![The playground in the Scene view. The green boxes are zones that show tips](../../../../assets/docs/third-person-controller/scene_playground.webp)
+
+:::tip
+Values you change while the game runs are lost when you stop it. Use the menu with the three dots at the component: **Copy Component** in play mode, **Paste Component Values** afterwards.
 :::
 
-### Create your character
-
-#### 1. Open the Character Creator
-
-Go to **Tools → Rigonix → Third Person Controller → Character Creator**.
-
-#### 2. Drag in your model
-
-Drop your humanoid FBX or prefab into the **Character Model** field. A live preview appears below, and a green banner confirms *"Success: Humanoid Character Detected."*
-
-#### 3. Pick your setup options
-
-Toggle what you want generated (see the table above for what each does). Leave them all on for your first character.
-
-#### 4. Hit Create Character
-
-The green **Create Character** button assembles everything and drops the finished character into your scene, already selected.
-
-#### 5. Press Play
-
-Move with **WASD**, look with the **mouse**, **Space** to jump, **C** to crouch, **Left Shift** to sprint. A gamepad works out of the box too. All keys are listed under [Controls](../controls/).
-
-### What just got built
-
-The creator adds a `RigonixController` and a `RigonixCharacterCore` to your model, plus the required `Rigidbody`, `Animator`, and `Collider`. If you're wondering why there are *two* Rigonix components instead of one — that's the Core/Controller split, and it's worth understanding early. See [Core vs Controller](../../modules/architecture/).
-
-### Prefer to do it by hand?
-
-The Character Creator is a convenience, not a requirement. If you'd rather wire the components manually — or you're retrofitting an existing character — see [Creating a Character Manually](../../getting-started/manual-setup/).
+**Next:** [Create a character](../create-character/) from your own model.

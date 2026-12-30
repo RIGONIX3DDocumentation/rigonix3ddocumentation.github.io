@@ -63,3 +63,10 @@
 .asset-grid a:hover img {
   outline: 2px solid var(--sl-color-accent);
 }
+
+/* On a phone the last column of a table keeps enough room to read. The table can be moved sideways. */
+@media (max-width: 40rem) {
+  .sl-markdown-content :is(td, th):last-child:not(:first-child, :nth-child(2)) {
+    min-width: 13rem;
+  }
+}

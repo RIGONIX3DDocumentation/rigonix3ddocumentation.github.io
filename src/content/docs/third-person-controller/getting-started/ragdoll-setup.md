@@ -1,86 +1,59 @@
 ---
-title: "Setting Up a Ragdoll"
-description: "Build a ragdoll, fix a slouching skeleton, and tune the colliders so it lands right."
+title: "Set up the ragdoll"
+description: "Give your character a body that falls by physics."
 sidebar:
   order: 4
 ---
 
-When a Rigonix character dies, it hands control of its skeleton to the physics engine and collapses. That's the ragdoll. The **Ragdoll module** lives on the Core and can build the whole thing for you from the humanoid bone map.
+With a ragdoll the character falls like a real body, and gets up again by itself.
 
-### Building the ragdoll
+![The character is hit, falls as a ragdoll and gets up again](../../../../assets/docs/third-person-controller/ragdoll.webp)
 
-If you used the Character Creator with **Generate Ragdoll System** ticked, you already have one. To build or rebuild it manually:
+## Create it
 
-#### 1. Open the Ragdoll tab
+1. Select your character.
+2. Open the tab **Ragdoll** in **Rigonix Controller**, under **Character Body (Core)**.
+3. Press **Setup Ragdoll For This Character**.
 
-Select your character, open the inspector, and go to the **Ragdoll** tab on the Core. If no ragdoll exists yet, you'll see an info box: *"No Ragdoll detected. Click 'Setup' to create one."*
+![The ragdoll window with all bones filled in and the green button CREATE RAGDOLL](../../../../assets/docs/third-person-controller/ragdollwindow.webp)
 
-#### 2. Launch the Ragdoll Builder
+4. Press **Auto-Detect Bones** if a bone is empty. Bones that are still empty can be dragged in by hand.
+5. Press **CREATE RAGDOLL**.
 
-Click **Setup** to open the **Ragdoll Builder** window. It calls `AutoDetectBones()` immediately, walking your humanoid avatar to find the hips, spine, limbs, hands, and feet.
+## The settings of the window
 
-#### 3. Review the detected bones
+| Field | Default | What it does |
+| --- | --- | --- |
+| **Total Mass** | 80 | Weight of the whole body in kilograms. Good: 60 to 100 |
+| **Use Gravity** | On | The body falls |
+| **Is Kinematic Default** | Off | Leave it off. The Ragdoll tab switches the body on and off |
+| **Enable Projection For Stability** | On | Keeps the joints together |
+| **Ragdoll Physics Material** | Empty | Grip and bounce of the body |
+| **Linear Drag** | 0.5 | Slows the fall a little |
+| **Angular Drag** | 0.8 | Slows the turning |
 
-The window lists every bone it found and what collider it will get — capsules for limbs, a box for the pelvis and chest. If a slot is empty, your avatar is missing that bone mapping; fix it in the model's **Rig → Configure** view.
+## Make the colliders fit
 
-#### 4. Create the ragdoll
+Every bone now has a collider. They should be a little smaller than the body, and should not stick into each other.
 
-Hit **Create Ragdoll**. It adds a Rigidbody, collider, and — where appropriate — a `CharacterJoint` to each bone, with continuous-dynamic collision detection so fast-moving limbs don't tunnel through the floor.
+1. Open the card **Collider Tuner** and press **Refresh Collider List**.
+2. Move the sliders in **Quick Symmetrical Adjustments**. Left and right change together.
 
-### Choosing a ragdoll feel
+## Test it
 
-The module ships with presets so you don't have to hand-tune physics materials and joints. Pick one from the **Preset** dropdown:
+Press Play and jump from a high place. A fall of more than 7.5 metres ends as a ragdoll. You can also let your own script push the character:
 
-| Preset           | Feel                                                                      |
-| ---------------- | ------------------------------------------------------------------------- |
-| **Realistic**    | Low drag, bouncy, springy joints. Bodies slide and tumble naturally.      |
-| **Heavy Impact** | High friction, minimal bounce. Drops like dead weight and stays put.      |
-| **Stiff**        | High drag, rigid joints. Barely moves after landing — classic PS2 feel.   |
-| **Arcade**       | Extreme bounce, wild joint springs. Bodies fly around like stunt dummies. |
-| **Floaty**       | Low-gravity, slow settling. Good for sci-fi or underwater.                |
-| **Custom**       | Use your own drag, bounce, friction, and joint spring/damper values.      |
-
-When a preset is active the individual physics fields are driven for you. Switch to **Custom** to expose `customLinearDrag`, `customBounciness`, `customFriction`, `customJointSpring`, and the rest.
-
----
-
-## Troubleshooting: the ragdoll isn't standing correctly
-
-This is the single most common ragdoll problem, and it's almost always one of a handful of causes.
-
-### The skeleton slumps, twists, or sinks into the floor
-
-:::note
-A ragdoll is only ever as good as its colliders. If the body looks wrong at rest, look at the colliders *first* — not the joints.
-:::
-
-**Colliders overlap at the joints.** If the upper-arm capsule pokes into the torso box, the physics solver spends every frame shoving them apart and the body writhes or drifts. Shrink the radius or shorten the capsules where they meet so neighbours *touch* but don't *intersect*.
-
-**Colliders are too fat.** Auto-sizing estimates from bone length, but stylised or chunky models throw it off. A too-wide thigh capsule makes the legs splay and the hips hover. Turn on **Show Debug Bones** and trim each capsule's radius until it hugs the mesh.
-
-**Colliders are too thin or too short.** The opposite problem — skinny capsules let limbs pass through each other and the ground, so the body knots up or sinks. Grow them until each limb has real volume.
-
-### Adjusting the colliders
-
-You don't need to reopen the builder to fix sizing. The Ragdoll tab exposes per-limb dimensions directly:
-
-```
-upperArmRadius / upperArmHeight
-lowerArmRadius / lowerArmHeight
-upperLegRadius / upperLegHeight
-lowerLegRadius / lowerLegHeight
-handRadius
-footRadius
+```csharp
+controller.ragdoll.TriggerRagdoll(transform.forward * 100f, transform.position + Vector3.up);
 ```
 
-With **Symmetrical Editing** on (the default), editing the left side mirrors to the right automatically, so you tune half a body and get a whole one. After changing values, `RefreshColliders()` pushes them onto the live colliders.
+## If it looks strange
 
-:::tip
-**A good tuning loop:** enable Show Debug Bones → enter Play mode → kill the character → watch how it lands → exit → nudge the offending capsule → repeat. Two or three passes usually nails it.
-:::
+| Problem | Do this |
+| --- | --- |
+| The body trembles | Colliders are inside each other. Make them smaller |
+| Arms stretch | Leave **Hold Together** on |
+| The body flies away | Lower the force, or raise **Share Of Blows** |
+| It never gets up | Check the two **Stand Up State Names** in the card **Settings** |
 
-### Other things to check
-
-* **Joint limits too loose** — if elbows and knees bend the wrong way, the character joints' swing/twist limits need tightening. Rebuild from the Builder, which sets sane defaults, rather than hand-editing every joint.
-* **Mass wildly uneven** — a 20 kg hand attached to a 2 kg forearm will whip the arm around. Keep masses proportional to real body segments.
-* **Wrong preset for the model** — an Arcade preset on a heavy character reads as broken, not bouncy. Try Heavy Impact or Stiff for grounded characters.
+All fields: [Ragdoll](../../components/ragdoll/).

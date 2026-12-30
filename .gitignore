@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .astro/
+
+# Pages of assets that are not released yet. They stay on this computer.
+Unreleased Assets/

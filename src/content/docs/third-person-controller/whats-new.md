@@ -1,18 +1,18 @@
 ---
-title: "What's New"
+title: "What's new"
 description: "New things in this version."
 sidebar:
-  order: 9
+  order: 2
 ---
 
 ## Current version
 
-- **URP:** the asset is now made for the Universal Render Pipeline. See [Requirements](../requirements/).
-- **Movement Feel:** real starts, stops, turns and curves, planted feet and random idles. See [Movement Feel](../modules/movement-feel/).
-- **Rolls:** eight directions, and a distance for each speed. See [Player Abilities](../modules/player-abilities/).
-- **Jumps:** heights are now set in metres. See [Airborne](../modules/airborne/).
-- **Moving platforms and steep slopes.** See [Moving Platforms and Slopes](../systems/moving-platforms-and-slopes/).
-- **Doors the character opens by hand,** and four new machines to interact with. See [Doors](../systems/doors-and-foot-ik-showcase/) and [Ready-Made Interactions](../systems/ready-made-interactions/).
-- **Death camera and game over screen.** See [Death and Game Over](../modules/death-and-game-over/).
-- **Combat:** bats, knives, swords, bows, stealth, counters and the Combat Lab. See [Combat](../combat/overview/).
-- **Parkour and swimming.** See [Parkour](../addons/parkour/) and [Swimming](../addons/swimming/).
+- **URP.** The asset is now made for the Universal Render Pipeline. See [Requirements](../requirements/).
+- **Movement Feel.** Starts, stops, turns and curves with real steps, planted feet and random idles. See [Movement Feel](../components/movement-feel/).
+- **Rolls** in eight directions, with a distance for every speed. See [Dodge](../components/dodge/).
+- **Jump heights in metres.** See [Airborne](../components/airborne/).
+- **Steep slopes** the character slides down, and [moving platforms](../guides/moving-platforms/) that carry it.
+- **Doors** the character opens by hand. See [Doors](../guides/doors/).
+- **Four machines** to use: energy machine, lever cannon, symbol lock and drink machine. See [Ready-made machines](../guides/ready-made-interactions/).
+- **Death camera** and a new game over screen. See [Death](../components/death/).
+- **Fire and explosions.** See [Fire and explosions](../guides/fire-and-explosions/).

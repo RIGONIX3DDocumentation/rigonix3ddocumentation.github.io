@@ -13,16 +13,15 @@ export const assets = [
   {
     folder: 'third-person-controller',
     name: 'Third Person Controller',
-    text: 'Movement, combat, parkour and swimming for your character.',
+    text: 'Movement, camera, ragdoll and interactions for your character.',
     icon: 'puzzle',
     pages: ['index', 'requirements', 'whats-new'],
     groups: [
       { name: 'Getting Started', folder: 'getting-started' },
-      { name: 'Modules', folder: 'modules' },
-      { name: 'Systems', folder: 'systems' },
-      { name: 'Combat', folder: 'combat' },
-      { name: 'Add-ons', folder: 'addons' },
-      { name: 'Integrations', folder: 'integrations' },
+      { name: 'Guides', folder: 'guides' },
+      { name: 'Components', folder: 'components' },
+      { name: 'Scripting', folder: 'scripting' },
+      { name: 'Help', folder: 'help' },
     ],
   },
   {
