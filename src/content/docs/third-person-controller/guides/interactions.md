@@ -50,7 +50,7 @@ The arm has to reach the button. In the demo the buttons are 1.3 metres above th
 
 ## 5. Test it
 
-Press Play and walk to the button. A prompt appears. Press **E**: the character steps to the stand point, presses the button, and the lamp goes on.
+Press Play and walk to the button. A prompt with the key appears. On a gamepad it shows the button instead. Press **E**: the character steps to the stand point, presses the button, and the lamp goes on.
 
 ![The prompt Get A Drink above a machine in the Game view](../../../../assets/docs/third-person-controller/prompt.webp)
 

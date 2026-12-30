@@ -22,7 +22,7 @@ sidebar:
 | **Use Equip Animations** | On | Off = items are in the hand at once, without an animation. |
 | **Debug Log** | Off | Writes every action into the Console. Handy while setting up. |
 
-*Only from a script in this version:* `items` (Empty list). Everything the character carries at the moment.
+*Only from a script:* `items` (Empty list). Everything the character carries at the moment.
 
 *Reserved, no effect in this version: Empty Hands Trigger, Use Key, Drop Key.*
 

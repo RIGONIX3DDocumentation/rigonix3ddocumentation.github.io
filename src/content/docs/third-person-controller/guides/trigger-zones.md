@@ -48,7 +48,7 @@ Switch **One Shot** on when it should happen only once.
 
 | Component | What it does |
 | --- | --- |
-| **Health Trigger** | Hurts the character, once or again and again |
+| **Health Trigger** | Hurts or heals the character, once or again and again |
 | **Teleporter** | Brings the character to another place with the interact key |
 | **Focus Area** | The character looks at something while inside |
 | **Ragdoll Activator** | Something that throws the character over, like the swinging balls |

@@ -37,8 +37,7 @@ sidebar:
 | **Slide Duration** | 1.07 |  | Seconds of the slide. It fits the animation. |
 | **Slide Cooldown** | 2 |  | Seconds until the next slide. |
 | **Slide Get Up Time** | 0.3 | 0 to 1 | Seconds to get up at the end. The character runs on out of this. |
-
-*Only from a script in this version:* `slideHeight` (0.9). Height of the capsule while sliding or rolling, in metres. The character fits under everything higher than this.
+| **Slide Height** | 0.9 | 0.5 to 1.5 | Height of the capsule while sliding or rolling, in metres. The character fits under everything higher than this. |
 
 :::note
 While strafing or aiming the character rolls in eight directions and gets up looking forward again. While running freely it turns into the roll.

@@ -98,10 +98,6 @@ Everything that happens in the air, and how the character stands on the ground.
 
 Carries the character on platforms, lifts and everything else that moves.
 
-:::note
-These settings work, but the inspector does not show them in this version. Change them from a script, for example `controller.airborne.movingGround.turnCameraToo = false;`
-:::
-
 | Field | Default | What it does |
 | --- | --- | --- |
 | **Enabled** | On | Platforms, lifts and vehicles take the character with them. |

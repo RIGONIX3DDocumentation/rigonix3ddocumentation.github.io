@@ -24,6 +24,7 @@ sidebar:
 
 | Field | Default | Range | What it does |
 | --- | --- | --- | --- |
+| **Enable Action Audio** | On |  | Sounds of the moves on or off. |
 | **Action Volume** | 0.6, *demo: 0.5* | 0 to 1 | Volume of the moves. |
 | **Jump Sounds** | Sound set |  | Jump. |
 | **Land Sounds** | Sound set |  | Landing. |
@@ -32,24 +33,22 @@ sidebar:
 | **Prone Movement Sounds** | Sound set |  | Crawling. |
 | **Teleport Sounds** | Sound set |  | Blink and teleporter. |
 
-*Only from a script in this version:* `enableActionAudio` (On). Sounds of the moves on or off.
-
 ### Vitals Audio
 
 | Field | Default | Range | What it does |
 | --- | --- | --- | --- |
+| **Enable Vitals Audio** | On |  | Sounds of the body on or off. |
 | **Vitals Volume** | 0.7 | 0 to 1 | Volume of the body. |
 | **Hurt Sounds** | Sound set |  | Being hurt. |
 | **Death Sounds** | Sound set |  | Dying. |
 | **Heavy Breath Sounds** | Sound set |  | Out of breath. |
 | **Scared Breath Sounds** | Sound set |  | Afraid. Played by your scripts or a cave area. |
 
-*Only from a script in this version:* `enableVitalsAudio` (On). Sounds of the body on or off.
-
 ### Ragdoll & Impact Audio
 
 | Field | Default | Range | What it does |
 | --- | --- | --- | --- |
+| **Enable Ragdoll Audio** | On |  | Sounds of a falling body on or off. |
 | **Ragdoll Volume** | 0.8 | 0 to 1 | Volume of the falling body. |
 | **Bone Impact Sounds** | Sound set |  | The body hits something. |
 | **Ragdoll Grunt Sounds** | Sound set |  | Grunts on harder hits. |
@@ -58,15 +57,12 @@ sidebar:
 | **Grunt Cooldown** | 0.8 |  | Seconds between two grunts. |
 | **Bone Impact Cooldown** | 0.15 |  | Seconds between two sounds of the same body part. |
 
-*Only from a script in this version:* `enableRagdollAudio` (On). Sounds of a falling body on or off.
-
 ### Interaction Audio
 
 | Field | Default | Range | What it does |
 | --- | --- | --- | --- |
+| **Enable Interaction Audio** | On |  | Sounds of interactions on or off. |
 | **Interaction Volume** | 1 | 0 to 1 | Volume of interactions. |
-
-*Only from a script in this version:* `enableInteractionAudio` (On). Sounds of interactions on or off.
 
 ## A set of sounds
 

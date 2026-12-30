@@ -68,16 +68,12 @@ Step by step: [Trigger zones](../../guides/trigger-zones/).
 
 | Field | Default | What it does |
 | --- | --- | --- |
-| **Effect Type** | Damage | Use **Damage**. For healing use a [pickup](../../guides/items-and-inventory/) or `health.Heal`. |
-| **Amount** | 10 | Damage each time. |
+| **Effect Type** | Damage | **Damage** takes health, **Heal** adds it, **Set Health** sets it to the amount. A dead character is not changed. |
+| **Amount** | 10 | How much each time. For Set Health the new value. |
 | **Continuous Effect** | Off | On = again and again while the character is inside. Off = once. |
 | **Animation State Name** | Empty | State in the third animator layer (UpperBody) that plays inside, for example `Sneezing`. |
-| **Clip To Play** | Empty | Sound each time. Empty = the hurt sound of the character. |
+| **Clip To Play** | Empty | Sound each time. Empty = the hurt sound of the character for damage, no sound for the others. |
 | **Effect Rate** | 1 | Seconds between two hits. |
-
-:::caution
-Only **Damage** has an effect in this version.
-:::
 
 ## Teleporter
 
